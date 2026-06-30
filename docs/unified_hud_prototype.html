@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Protótipo V4: Dock Dinâmico</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Inter:wght@300;400;600;800&display=swap');
+        body { font-family: 'Inter', sans-serif; background: url('https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=1920&auto=format&fit=crop') no-repeat center center fixed; background-size: cover; overflow: hidden; }
+        .font-cinzel { font-family: 'Cinzel', serif; }
+        
+        .glass-panel {
+            background: rgba(9, 9, 11, 0.85); backdrop-filter: blur(16px);
+            border: 1px solid rgba(51, 65, 85, 0.5); border-radius: 1rem;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.7);
+        }
+
+        .tab-btn { transition: all 0.3s ease; }
+        .tab-btn.active { background: rgba(56, 189, 248, 0.1); border-top: 2px solid #38bdf8; color: #38bdf8; }
+        .tab-btn:hover:not(.active) { background: rgba(255, 255, 255, 0.05); color: white; }
+
+        /* Animações de Expansão/Retração do Painel Central */
+        #content-container {
+            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            overflow: hidden; height: 0; opacity: 0;
+        }
+        #content-container.expanded { height: 260px; opacity: 1; margin-bottom: 1rem; }
+        
+        .tab-content { display: none; animation: fadeIn 0.3s ease-in-out; }
+        .tab-content.active { display: flex; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Leque Flutuante (Livre do Painel) */
+        #fan-container {
+            position: absolute; bottom: 80px; left: 50%; transform: translateX(-50%);
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            opacity: 0; pointer-events: none; margin-bottom: -50px;
+        }
+        #fan-container.visible { opacity: 1; pointer-events: auto; margin-bottom: 0; }
+
+        .card-slot {
+            width: 140px; height: 200px; background-color: #1f2937;
+            border: 2px solid #3b82f6; border-radius: 8px; box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            transform: translateX(var(--fan-x, 0)) translateY(var(--fan-y, 0)) rotate(var(--fan-rotate, 0));
+            z-index: var(--fan-z, 10); transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-origin: bottom center;
+        }
+        .card-slot.active-card {
+            box-shadow: 0 0 30px rgba(14,165,233,0.7); border-color: #38bdf8;
+            transform: translateX(var(--fan-x, 0)) translateY(calc(var(--fan-y, 0) - 30px)) rotate(var(--fan-rotate, 0)) scale(1.1);
+        }
+
+        .drag-handle { cursor: move; }
+    </style>
+</head>
+<body class="text-white h-screen w-screen relative text-sm">
+
+    <!-- LEQUE DE CARTAS LIVRE E FLUTUANTE ACIMA DA BARRA -->
+    <div id="fan-container" class="w-[600px] h-[220px] flex items-center justify-center" style="perspective: 1200px;">
+        <button id="btn-fan-prev" class="absolute left-0 top-1/2 -translate-y-1/2 w-12 h-12 bg-zinc-900 border border-zinc-700 rounded-full hover:bg-slate-700 transition z-20 flex items-center justify-center text-xl shadow-lg shadow-black"><i class="fas fa-chevron-left"></i></button>
+        <div id="hand-ui" class="relative w-[400px] h-full flex items-end justify-center pb-4"></div>
+        <button id="btn-fan-next" class="absolute right-0 top-1/2 -translate-y-1/2 w-12 h-12 bg-zinc-900 border border-zinc-700 rounded-full hover:bg-slate-700 transition z-20 flex items-center justify-center text-xl shadow-lg shadow-black"><i class="fas fa-chevron-right"></i></button>
+    </div>
+
+    <!-- DOCK DO JOGADOR (BARRA DE NAVEGAÇÃO E PAINEL EXPANSÍVEL) -->
+    <div id="player-dock" class="absolute bottom-6 left-1/2 -translate-x-1/2 w-[90%] max-w-[900px] flex flex-col justify-end">
+        
+        <!-- PAINEL DE CONTEÚDO (Expande para cima) -->
+        <div id="content-container" class="glass-panel w-full relative">
+            <div class="drag-handle bg-zinc-900/50 border-b border-white/5 p-2 rounded-t-2xl flex justify-between items-center text-xs text-slate-400">
+                <i class="fas fa-grip-horizontal opacity-50 hover:opacity-100"></i>
+                <span class="font-cinzel font-black text-[12px] tracking-widest text-sky-400" id="panel-title">Recursos</span>
+                <i class="fas fa-times cursor-pointer hover:text-white" onclick="closePanel()"></i>
+            </div>
+            <div class="p-6 h-[210px] flex items-center justify-center overflow-hidden">
+                
+                <!-- ABA: RECURSOS -->
+                <div id="tab-recursos" class="tab-content w-full h-full items-center justify-center">
+                    <div class="flex justify-center gap-8">
+                        <div class="flex flex-col items-center hover:-translate-y-2 transition-transform">
+                            <div class="w-16 h-16 bg-zinc-900/80 border border-emerald-500/30 rounded-2xl flex items-center justify-center mb-3 shadow-[0_0_15px_rgba(16,185,129,0.2)]"><img src="file:///C:/Users/alefp/Documents/antigravity/elegant-bardeen/assets/token_seed_transparent.png" class="w-10 h-10 object-contain drop-shadow" onerror="this.className='w-10 h-10 bg-emerald-500 rounded-full drop-shadow'"></div>
+                            <span class="text-emerald-400 font-black text-3xl">5</span>
+                        </div>
+                        <div class="flex flex-col items-center hover:-translate-y-2 transition-transform">
+                            <div class="w-16 h-16 bg-zinc-900/80 border border-orange-500/30 rounded-2xl flex items-center justify-center mb-3 shadow-[0_0_15px_rgba(249,115,22,0.2)]"><img src="file:///C:/Users/alefp/Documents/antigravity/elegant-bardeen/assets/token-fruit.png" class="w-10 h-10 object-contain drop-shadow" onerror="this.className='w-10 h-10 bg-orange-500 rounded-full drop-shadow'"></div>
+                            <span class="text-orange-400 font-black text-3xl">2</span>
+                        </div>
+                        <div class="flex flex-col items-center hover:-translate-y-2 transition-transform">
+                            <div class="w-16 h-16 bg-zinc-900/80 border border-blue-500/30 rounded-2xl flex items-center justify-center mb-3 shadow-[0_0_15px_rgba(59,130,246,0.2)]"><img src="file:///C:/Users/alefp/Documents/antigravity/elegant-bardeen/assets/token-hope.png" class="w-10 h-10 object-contain drop-shadow" onerror="this.className='w-10 h-10 bg-blue-500 rounded-full drop-shadow'"></div>
+                            <span class="text-blue-400 font-black text-3xl">1</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ABA: AÇÕES -->
+                <div id="tab-acoes" class="tab-content w-full h-full items-center justify-center">
+                    <div class="flex justify-center gap-6">
+                        <button class="w-20 h-20 bg-sky-900/80 border border-sky-600/30 rounded-2xl text-sky-300 hover:bg-sky-600 hover:text-white hover:-translate-y-2 transition-all shadow-[0_0_15px_rgba(14,165,233,0.3)] flex flex-col items-center justify-center group">
+                            <i class="fas fa-shoe-prints text-3xl mb-1"></i><span class="text-[9px] uppercase font-bold">Mover</span>
+                        </button>
+                        <button class="w-20 h-20 bg-emerald-900/80 border border-emerald-600/30 rounded-2xl text-emerald-300 hover:bg-emerald-600 hover:text-white hover:-translate-y-2 transition-all shadow-[0_0_15px_rgba(16,185,129,0.3)] flex flex-col items-center justify-center group">
+                            <i class="fas fa-seedling text-3xl mb-1"></i><span class="text-[9px] uppercase font-bold">Plantar</span>
+                        </button>
+                        <button class="w-20 h-20 bg-fuchsia-900/80 border border-fuchsia-600/30 rounded-2xl text-fuchsia-300 hover:bg-fuchsia-600 hover:text-white hover:-translate-y-2 transition-all shadow-[0_0_15px_rgba(192,38,211,0.3)] flex flex-col items-center justify-center group">
+                            <i class="fas fa-eye text-3xl mb-1"></i><span class="text-[9px] uppercase font-bold">Revelar Névoa</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ABA: TURNO & ALIADOS -->
+                <div id="tab-status" class="tab-content w-full h-full flex flex-col items-center justify-center">
+                    <div class="flex gap-6 w-full justify-center">
+                        <div class="bg-zinc-900/80 border border-slate-700 rounded-xl p-4 w-[250px] shadow-lg">
+                            <div class="flex items-center gap-3 mb-3 border-b border-slate-800 pb-2">
+                                <div class="w-10 h-10 rounded-full bg-emerald-900 flex items-center justify-center font-bold">AU</div>
+                                <div>
+                                    <span class="font-cinzel font-bold text-emerald-400 block text-sm">Aurenya</span>
+                                    <span class="text-[9px] text-slate-400 uppercase">Aguardando</span>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-3 gap-2">
+                                <div class="text-center bg-black/40 rounded p-1"><span class="text-emerald-400 font-bold block">2</span><span class="text-[8px] text-slate-500 uppercase">Semente</span></div>
+                                <div class="text-center bg-black/40 rounded p-1"><span class="text-orange-400 font-bold block">0</span><span class="text-[8px] text-slate-500 uppercase">Fruto</span></div>
+                                <div class="text-center bg-black/40 rounded p-1"><span class="text-blue-400 font-bold block">1</span><span class="text-[8px] text-slate-500 uppercase">Esperança</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ABA: RETENÇÕES & SUPRIMENTOS -->
+                <div id="tab-itens" class="tab-content w-full h-full items-center justify-center gap-12">
+                    <div class="flex flex-col items-center">
+                        <span class="font-cinzel text-sky-300 mb-3 tracking-widest text-sm font-bold border-b border-sky-500/30 pb-1">Retenções (0/4)</span>
+                        <div class="flex gap-3">
+                            <div class="w-14 h-14 bg-black/50 border-2 border-dashed border-slate-700 rounded-lg flex items-center justify-center text-slate-600"><i class="fas fa-box text-xl"></i></div>
+                            <div class="w-14 h-14 bg-black/50 border-2 border-dashed border-slate-700 rounded-lg flex items-center justify-center text-slate-600"><i class="fas fa-box text-xl"></i></div>
+                            <div class="w-14 h-14 bg-black/50 border-2 border-dashed border-slate-700 rounded-lg flex items-center justify-center text-slate-600"><i class="fas fa-box text-xl"></i></div>
+                            <div class="w-14 h-14 bg-black/50 border-2 border-dashed border-slate-700 rounded-lg flex items-center justify-center text-slate-600"><i class="fas fa-box text-xl"></i></div>
+                        </div>
+                    </div>
+                    <div class="h-24 w-px bg-slate-700/50"></div>
+                    <div class="flex flex-col items-center">
+                        <span class="font-cinzel text-emerald-300 mb-3 tracking-widest text-sm font-bold border-b border-emerald-500/30 pb-1">Suprimentos da Névoa</span>
+                        <div class="px-6 py-3 bg-zinc-900 border border-slate-600 rounded text-slate-400 text-xs font-bold">Vazio</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BARRA PRINCIPAL DE NAVEGAÇÃO -->
+        <div class="glass-panel flex items-center justify-between px-2 h-14 w-full shadow-2xl relative z-10">
+            <!-- Info do Herói -->
+            <div class="flex items-center gap-3 px-4 border-r border-slate-700/50 h-full">
+                <div class="w-8 h-8 rounded-full bg-sky-900 border-2 border-sky-400 flex items-center justify-center font-bold shadow-[0_0_10px_rgba(56,189,248,0.5)]">EL</div>
+                <div class="flex flex-col">
+                    <span class="font-cinzel font-bold text-sky-400 text-xs tracking-wider leading-none">Elion</span>
+                    <span class="text-[9px] text-slate-400 uppercase tracking-widest font-bold">Seu Turno</span>
+                </div>
+            </div>
+
+            <!-- Abas -->
+            <div class="flex flex-1 h-full px-2">
+                <button class="tab-btn flex-1 text-[10px] font-bold tracking-widest uppercase text-slate-400 flex flex-col items-center justify-center gap-1 hover:-translate-y-1" onclick="switchTab(event, 'recursos', 'Recursos do Herói')">
+                    <i class="fas fa-gem text-sm"></i> Recursos
+                </button>
+                <button class="tab-btn flex-1 text-[10px] font-bold tracking-widest uppercase text-slate-400 flex flex-col items-center justify-center gap-1 hover:-translate-y-1" onclick="switchTab(event, 'acoes', 'Ações de Turno')">
+                    <i class="fas fa-bolt text-sm"></i> Ações (2/2)
+                </button>
+                <button class="tab-btn flex-1 text-[10px] font-bold tracking-widest uppercase text-sky-400 flex flex-col items-center justify-center gap-1 hover:-translate-y-1" onclick="toggleCartas(event)">
+                    <i class="fas fa-layer-group text-sm"></i> Cartas
+                </button>
+                <button class="tab-btn flex-1 text-[10px] font-bold tracking-widest uppercase text-slate-400 flex flex-col items-center justify-center gap-1 hover:-translate-y-1" onclick="switchTab(event, 'itens', 'Retenções e Suprimentos')">
+                    <i class="fas fa-campground text-sm"></i> Retenções
+                </button>
+                <button class="tab-btn flex-1 text-[10px] font-bold tracking-widest uppercase text-slate-400 flex flex-col items-center justify-center gap-1 hover:-translate-y-1" onclick="switchTab(event, 'status', 'Turno e Aliados')">
+                    <i class="fas fa-users text-sm"></i> Grupo
+                </button>
+            </div>
+
+            <!-- Ajuda / Menu -->
+            <div class="flex items-center gap-2 px-4 border-l border-slate-700/50 h-full">
+                <button class="text-slate-400 hover:text-white w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center" title="Ajuda"><i class="fas fa-book"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const contentContainer = document.getElementById('content-container');
+        const fanContainer = document.getElementById('fan-container');
+        const panelTitle = document.getElementById('panel-title');
+
+        function closePanel() {
+            contentContainer.classList.remove('expanded');
+            fanContainer.classList.remove('visible');
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+        }
+
+        function switchTab(e, tabId, titleText) {
+            // Esconder Cartas
+            fanContainer.classList.remove('visible');
+
+            // Atualizar abas
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+            
+            document.getElementById('tab-' + tabId).classList.add('active');
+            e.currentTarget.classList.add('active');
+            
+            // Expandir painel com título correto
+            panelTitle.innerText = titleText;
+            contentContainer.classList.add('expanded');
+        }
+
+        function toggleCartas(e) {
+            // Fecha painel central e exibe o leque livre!
+            contentContainer.classList.remove('expanded');
+            
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+            e.currentTarget.classList.add('active');
+
+            fanContainer.classList.add('visible');
+            renderFan(); // garante inicialização visual
+        }
+
+        // Lógica de Leque para Protótipo
+        let fanIndex = 1;
+        const cardsData = [
+            { title: "Impulso Tático", desc: "Avance 1 casa." },
+            { title: "Aura Ancestral", desc: "Recupere 1 Esperança." },
+            { title: "Vento Gélido", desc: "Causa dano." }
+        ];
+
+        function renderFan() {
+            const hUi = document.getElementById('hand-ui');
+            hUi.innerHTML = '';
+            cardsData.forEach((c, i) => {
+                hUi.innerHTML += `
+                    <div class="card-slot absolute flex flex-col card-fan-item cursor-pointer bg-slate-900" onclick="fanIndex=${i}; updateFan();">
+                        <div class="p-2 border-b border-slate-700 bg-slate-800 font-bold text-[10px] text-center text-sky-300">${c.title}</div>
+                    </div>
+                `;
+            });
+            updateFan();
+        }
+
+        function updateFan() {
+            const fanItems = document.querySelectorAll('.card-fan-item');
+            fanItems.forEach((el, index) => {
+                const diff = index - fanIndex;
+                const rotate = diff * 8;
+                const yOff = Math.abs(diff) * Math.abs(diff) * 4;
+                const xOff = diff * 60;
+                
+                el.style.setProperty('--fan-rotate', rotate + 'deg');
+                el.style.setProperty('--fan-y', yOff + 'px');
+                el.style.setProperty('--fan-x', xOff + 'px');
+                el.style.setProperty('--fan-z', 50 - Math.abs(diff));
+
+                if(diff === 0) el.classList.add('active-card');
+                else el.classList.remove('active-card');
+            });
+            document.getElementById('btn-fan-prev').style.opacity = fanIndex > 0 ? '1' : '0.3';
+            document.getElementById('btn-fan-next').style.opacity = fanIndex < cardsData.length - 1 ? '1' : '0.3';
+        }
+
+        document.getElementById('btn-fan-prev').onclick = () => { if(fanIndex > 0) { fanIndex--; updateFan(); } };
+        document.getElementById('btn-fan-next').onclick = () => { if(fanIndex < cardsData.length - 1) { fanIndex++; updateFan(); } };
+
+        // Estado Inicial: Tudo Fechado
+        closePanel();
+    </script>
+</body>
+</html>

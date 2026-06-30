@@ -1,0 +1,377 @@
+NEXION - MANUAL DE REGRAS
+Sumário
+INTRODUÇÃO
+2
+1. Visão Geral
+2
+2. Preparação da Partida
+2
+3. Estrutura do Turno
+3
+4. As 6 Ações do Jogo
+3
+5. Regiões, Exploração e Movimentação
+3
+5.1. A Encruzilhada (O Ponto de Partida)
+3
+5.2. Blocos de Trilha (Bordas do Mundo)
+3
+5.3. Blocos de Região (Áreas Internas)
+4
+5.4. Pontos de Nexo (Coração do Mundo)
+4
+5.5. Obstáculos à Movimentação
+4
+6. Recursos e Estados
+4
+7. Mecânica de Exploração: Tokens e Decks (Harmonia e Dissonância)
+5
+8. Selar Nexo
+6
+9. Personagens e Habilidades
+6
+Elion, o Ecomante
+6
+Tessara, a Tecelã de Nexos
+6
+Torven, o Baluarte Anímico
+7
+Aurenya, a Germinadora de Potenciais
+8
+Orien, o Cartógrafo de Fragmentos
+8
+Nerion, o Arquivista de Paradigmas
+9
+ANEXO I — COMPÊNDIO OFICIAL DE DECKS DEFINITIVOS
+10
+INTRODUÇÃO
+ A harmonia que conectava tudo se foi, quebrada pela Dissonância. O que antes era um universo coeso agora é um arquipélago de Mundos à deriva em um mar de Esquecimento, e a frequência que os unia se torna mais fraca a cada momento. A própria lógica se desfaz, e a esperança é a vibração mais frágil de todas. 
+Vocês são os 
+Ressonadores
+, seres com a rara capacidade de sentir e amplificar a frequência do Nexion, a estrutura da realidade. Vocês são a última chance de reforjar as ligações perdidas. Juntos, viajarão por diversos Mundos, enfrentarão a Interferência que os corrompe e farão sacrifícios para selar os grandes Pontos de Nexo. 
+Mas o tempo é curto. A Trilha do Esquecimento avança implacavelmente, ameaçando consumir tudo o que resta. Será que sua esperança, coragem e cooperação serão suficientes para que a realidade volte a ressoar, ou serão vocês as últimas notas a desaparecer no silêncio?
+1. Visão Geral
+Nexion é um jogo cooperativo de 1 a 6 jogadores no qual os participantes assumem o papel de Ressonadores. O grupo explora mundos modulares, coleta recursos, enfrenta a Dissonância e sela Pontos de Nexo para impedir o avanço do Esquecimento.
+Vitória: O grupo vence ao selar o 4º Ponto de Nexo da partida.
+Derrota: O grupo perde se a Trilha do Esquecimento atingir o 10º espaço ou se todos os personagens ficarem incapacitados ao mesmo tempo.
+2. Preparação da Partida
+O tabuleiro de Nexion é construído modularmente, exigindo um arranjo hexagonal preciso.
+Posicione o bloco central chamado Encruzilhada no centro da mesa.
+Sorteie 3 mundos iniciais. Cada mundo é composto por 7 tiles hexagonais: 1 Ponto de Nexo (Coração do Mundo) e 6 blocos periféricos/de trilha. Conecte um dos tiles de trilha de cada um desses mundos à Encruzilhada.
+Deixe o Ponto de Nexo de cada mundo visível
+. Distribua 1 token virado para baixo em cada um dos 6 blocos periféricos/de trilha de cada mundo. O conteúdo só entra em vigor quando o bloco é revelado.
+Embaralhe os mundos restantes para formação da pilha de exploração sequencial.
+Prepare o deck de Interferência e os demais baralhos opcionais utilizados na mesa.
+Posicione o marcador da Trilha do Esquecimento no espaço 0.
+Cada jogador escolhe um Ressonador, embaralha seu deck de 6 habilidades ativas e compra 2 cartas para formar sua mão. Todos começam na Encruzilhada.
+3. Estrutura do Turno
+Cada jogador realiza até 2 ações em seu turno. Apenas 1 dessas ações pode ser Usar Habilidade. Cada habilidade ativa pode ser usada no máximo uma vez por turno. Ao final do turno, o jogador recompõe sua mão para ter exatamente 2 cartas de habilidade ativa.
+4. As 
+6
+ Ações do Jogo
+Mover
+: Mova-se para um bloco adjacente. Ao passar por um recurso revelado e disponível, a coleta é automática. 
+Para transitar entre mundos, o personagem deve estar em um bloco de Trilha e gastar 1 Chave (salvo exceções)
+ para 
+ir a um bloco de Trilha de outro mundo
+.
+Usar Habilidade
+: Jogue 1 carta de habilidade ativa da sua mão.
+Revelar Bloco
+: Revele um bloco adjacente ainda oculto; o token associado passa a definir o efeito daquela região.
+Selar Nexo
+: Ação especial realizada no Ponto de Nexo; exige a cooperação de 2 pessoas e consome o turno inteiro de ambas.
+Plantar
+: Use a mecânica de plantio para posicionar ou desenvolver recursos conforme regras e habilidades.
+Trocar
+: Troque recursos com outro jogador
+ 
+que estiver no mesmo bloco
+, respeitando o alcance ou exceções concedidas por habilidades.
+ 
+É possível trocar com o repositório global, ma
+s a troca é 2:1, isto é, 2 recursos para receber 1 recurso. 
+5. Regiões, Exploração e Movimentação
+5.1. A Encruzilhada (O Ponto de Partida)
+A Encruzilhada é o bloco central provisório posicionado no centro da mesa. 
+No início do jogo, os Pontos de Nexo dos 3 mundos iniciais são conectados fisicamente à Encruzilhada. 
+Todos os jogadores começam a partida na Encruzilhada. 
+A partir da Encruzilhada, o grupo decide qual mundo explorará primeiro, mas o movimento de saída é restrito: os jogadores somente podem se mover para os blocos do tipo Trilha (blocos periféricos) desses 3 mundos iniciais.
+5.2. Blocos de Trilha (Bordas do Mundo)
+Cada mundo é composto por 6 blocos periféricos chamados de Trilhas. 
+Exploração Interna: O jogador pode se mover de uma Trilha para os blocos de Região adjacentes dentro daquele mesmo Mundo.
+Abrir uma Fenda (Viagem Interdimensional): Para transitar para um mundo novo, o personagem deve estar posicionado em um bloco de Trilha. A partir 
+dali os
+ jogadores podem gastar o recurso Chave para conectar e revelar um novo mundo da pilha de exploração. 
+Exceção: O personagem Orien possui a habilidade passiva "Bússola Interna", que o isenta de gastar Chave para transitar de mundo a partir de uma Trilha. 
+Restrição de Acesso ao Nexo: Os jogadores jamais podem se mover de um bloco de Trilha diretamente para o Ponto de Nexo, a não ser que utilizem efeitos específicos de habilidades ou do Deck de Harmonia.
+5.3. Blocos de Região (Áreas Internas)
+O comportamento e os eventos de cada Região são definidos pelos tokens ocultos alocados durante a preparação. 
+A partir de um bloco de Região, os jogadores podem optar por retornar para as Trilhas adjacentes ou avançar diretamente para o Ponto de Nexo daquele Mundo.
+5.4. Pontos de Nexo (Coração do Mundo)
+O Ponto de Nexo é o bloco central que serve como eixo de expansão do mapa. 
+Viagem Rápida: Uma vez que os Pontos de Nexo de diferentes mundos estejam revelados, eles podem permitir viagens rápidas instantâneas entre si, criando atalhos fundamentais para o grupo. 
+5.5. Obstáculos à Movimentação
+O ambiente hostil da Dissonância pode limitar drasticamente o movimento dos Ressonadores:
+Névoa: A presença deste marcador no local impede completamente a ação de movimento no mapa. 
+Ferido: Se o personagem assumir este estado negativo, ele só poderá realizar 1 ação em seu turno, limitando severamente a distância que consegue percorrer.
+6. Recursos e Estados
+Semente: Moeda de conversão fundamental, pode ser gasta em regiões com Harmonia para comprar recursos valiosos (Luz, Chave, Fruto, Esperança (raro em colheita)). Tempo de geração de recurso: 1 rodada.
+Fruto: Recurso natural gerado através do plantio e útil para desafios.
+Sacrifício: Uma vez por turno, o jogador pode escolher receber Ferido ou Exausto para gerar 1 token de Sacrifício em sua região.
+Esperança: Recurso essencial e obrigatório em todos os custos de Selar Nexo. 
+Como adquirir
+: pode ser gerado ao semear e colher ou adquirido por meio das cartas de harmonia.
+Chave: Necessária para transitar entre mundos a partir de blocos de Trilha. 
+Como adquirir
+: pode ser gerado ao semear e colher ou adquirido por meio das cartas de harmonia.
+Luz: Recurso utilizado para ações específicas e habilidades de revelação.
+Estados Negativos ou Marcadores Negativos: 
+Ferido (limita ações): O jogador só pode realizar 1 ação em seu turno. (duração da penalidade: 1 turno).
+Exausto (limita inventário e uso de habilidades): O jogador não pode usar sua Habilidade Ativa e seu limite de inventário é reduzido para 2. (duração da penalidade: 1 turno).
+Névoa: impede ação de movimento no mapa. Duas névoas no mesmo local deixam jogadores exaustos.
+7. Mecânica de Exploração: Tokens e Decks (Harmonia e Dissonância)
+O desconhecido é o maior desafio dos Ressonadores. Durante a preparação da partida, cada um dos 
+3 blocos de Região
+ de um Mundo (excluindo os blocos de Trilha e o Ponto de Nexo central) recebe 1 Token virado para baixo, exibindo o seu verso oculto (arte ambígua). O que aguarda o grupo naquela área permanece um mistério até que a região seja explorada.
+Ao realizar a ação de 
+Revelar Bloco
+ sobre uma Região, o jogador vira o token correspondente para cima. O resultado define imediatamente o evento daquela área:
+✨
+ Se revelar HARMONIA:
+ O jogador ativo compra imediatamente 1 carta do 
+Deck de Harmonia
+. Estas cartas representam bolsões de resistência onde a ordem do universo ainda impera, trazendo benefícios valiosos ao grupo, como injeção de recursos (Sementes, Frutos, Luz) ou alívio de penalidades.
+🌑
+ Se revelar DISSONÂNCIA:
+ O jogador ativo compra imediatamente 1 carta do 
+Deck de Dissonância
+. Estas cartas representam a corrupção latente do Esquecimento, acionando eventos hostis imediatos, como roubo de recursos, bloqueios de terreno ou avanço da Trilha do Esquecimento.
+8. Selar Nexo
+Para realizar Selar Nexo, pelo menos 2 jogadores devem estar presentes no Ponto de Nexo e ambos comprometem o turno inteiro nessa ação. O custo é progressivo:
+1º Nexo: Custa 3 recursos, incluindo obrigatoriamente 1 Esperança.
+2º Nexo: Custa 4 recursos, incluindo obrigatoriamente 1 Esperança.
+3º Nexo: Custam 5 recursos, incluindo obrigatoriamente Esperança e Sacrifício.
+4º Nexo: Custam 6 recursos, incluindo 2 esperanças e 1 sacrifício.
+9. Personagens e Habilidades
+Elion, o Ecomante
+Passiva: Canção do Zelo - Aliados que iniciam seu turno na mesma região que Elion podem realizar sua primeira ação de movimento sem custo.
+Carta
+Custo
+Efeito
+Ativa 1 - Hino da Purificação
+1 Ação + 2 Esperanças
+Cancele os efeitos de uma carta de Interferência recém-revelada.
+Ativa 2 - Acorde de Convergência
+1 Ação + 1 Semente
+Mova até dois personagens de blocos adjacentes para a sua região.
+Ativa 3 - Melodia do Vigor
+1 Ação + 1 Fruto
+Escolha você ou um aliado na sua região. Remova Ferido ou Exausto.
+Ativa 4 - Dissonância Contida
+1 Ação + 1 Semente
+Remova até 2 tokens de Névoa da sua região ou de uma adjacente.
+Ativa 5 - Eco Inspirador
+1 Ação + 1 Esperança
+Escolha um aliado no mesmo Mundo. Ele realiza uma ação de Mover ou Plantar fora do turno.
+Ativa 6 - Frequência Protetora
+1 Ação + 1 Luz
+Até o seu próximo turno, nenhuma Névoa pode ser adicionada à região atual.
+Tessara, a Tecelã de Nexos
+Passiva: Mãos Habilidosas - Uma vez por turno, ao realizar Trocar, Tessara pode trocar 1 recurso do inventário com o suprimento por 1 Semente ou 1 Fruto.
+Carta
+Custo
+Efeito
+Ativa 1 - Dádiva da Abundância
+1 Ação + 1 Semente
+Escolha uma região adjacente. Mova até 2 tokens de recurso de lá para a sua região.
+Ativa 2 - Colheita Perfeita
+1 Ação
+Um jogador na sua região com 1 Semente realiza Plantar gratuitamente.
+Ativa 3 - Fio Transmutador
+1 Ação + 1 Fruto
+Descarte 1 recurso qualquer para ganhar 1 Chave ou 1 Luz.
+Ativa 4 - Tear da Realidade
+1 Ação + 1 Luz
+Olhe o token oculto adjacente. Se for Dissonância, pode descartá-lo e sortear outro.
+Ativa 5 - Sintonia Arquitetônica
+1 Ação + 1 Esperança
+Em Selar Nexo, um dos seus recursos (exceto Sacrifício) conta como Coringa.
+Ativa 6 - Empréstimo do Nexo
+1 Ação
+Pegue 1 recurso (exceto Sacrifício) do suprimento. Adicione 1 Névoa na sua região.
+Torven, o Baluarte Anímico
+Passiva: Vigilância Constante - Uma vez por rodada, se um jogador no mesmo Mundo receber uma penalidade, Torven pode sofrê-la em seu lugar.
+Carta
+Custo
+Efeito
+Ativa 1 - Mártir
+1 Ação
+Receba Ferido e Exausto. Gere 2 Sacrifícios e 1 Esperança no suprimento.
+Ativa 2 - Vanguarda Inabalável
+1 Ação
+Se estiver Ferido/Exausto, realize Mover ignorando as restrições da penalidade.
+Ativa 3 - Bastião de Sangue
+1 Ação + 1 Sacrifício
+Até o próximo turno, ignora efeitos de Interferência ou Dissonâncias que o afetem.
+Ativa 4 - Investida Heroica
+1 Ação + 1 Semente
+Mova-se para região adjacente. Pode absorver penalidade de aliado presente ali.
+Ativa 5 - Vínculo Compartilhado
+1 Ação + 1 Luz
+Aliado no mesmo Mundo pode Trocar com você ignorando a exigência de mesma região.
+Ativa 6 - Força na Adversidade
+1 Ação
+Em Selar Nexo, cada penalidade sua substitui 1 recurso do custo (exceto Esp./Sacrifício).
+Aurenya, a Germinadora de Potenciais
+Passiva: Solo Fértil - Sempre que um aliado entrar na região de Aurenya, ele pode realizar Plantar gratuitamente.
+Carta
+Custo
+Efeito
+Ativa 1 - Jardim Suspenso
+1 Ação
+Coloque até 2 Frutos/Sementes sobre esta carta para qualquer aliado usar.
+Ativa 2 - Polinização Cruzada
+1 Ação + 1 Semente
+Coloque 1 token de recurso oculto em até duas regiões adjacentes reveladas.
+Ativa 3 - Enraizar
+1 Ação + 1 Fruto
+Enquanto não Mover, o avanço da Trilha do Esquecimento é reduzido em 1.
+Ativa 4 - Enxerto Tático
+1 Ação + 1 Luz
+Próximo Revelar Bloco ou Selar Nexo de um aliado no mesmo Mundo custa 1 recurso a menos.
+Ativa 5 - Propagação Silvestre
+1 Ação + 1 Semente
+Coloque 1 Semente na sua região e em todas as adjacentes reveladas.
+Ativa 6 - Raízes de Contenção
+1 Ação + 1 Semente
+Escolha uma região com Dissonância. Até seu próximo turno, ela fica inativa.
+Orien, o Cartógrafo de Fragmentos
+Passiva: Bússola Interna - Orien não gasta Chave para transitar de mundo a partir de um bloco de Trilha.
+Carta
+Custo
+Efeito
+Ativa 1 - Atalho da Fé
+1 Ação + 1 Chave
+Mova-se instantaneamente para qualquer Ponto de Nexo revelado.
+Ativa 2 - Mapeamento Rápido
+1 Ação
+Realize Revelar bloco sem pagar o custo de Luz.
+Ativa 3 - Marcha Incansável
+1 Ação + 1 Fruto
+Mova-se até 3 blocos; coleta recursos apenas no bloco de destino.
+Ativa 4 - Reconhecimento de Terreno
+1 Ação + 1 Luz
+Olhe e troque tokens ocultos de até 2 blocos não revelados no mesmo Mundo.
+Ativa 5 - Bússola Compartilhada
+1 Ação + 1 Luz
+O próximo acesso de um aliado a um novo mundo não custará Chave.
+Ativa 6 - Portal Vinculado
+1 Ação + 1 Chave
+Até seu próximo turno, um aliado pode se transportar de um Nexo para sua região.
+Nerion, o Arquivista de Paradigmas
+Passiva: Visão Clara - Uma vez por rodada, Nerion pode olhar o topo do deck de Interferência e decidir mantê-lo ou colocá-lo no fundo.
+Carta
+Custo
+Efeito
+Ativa 1 - Presciência
+1 Ação + 1 Luz
+Reorganize as 3 primeiras cartas do deck de Interferência ou de Dissonâncias.
+Ativa 2 - Conhecimento Arquivado
+1 Ação + 1 Esperança
+Um aliado em qualquer lugar do mapa pode desvirar uma Habilidade Ativa já utilizada.
+Ativa 3 - Análise de Frequência
+1 Ação
+Até o fim da rodada, qualquer aliado pode realizar Trocar com Nerion de qualquer região.
+Ativa 4 - Reescrever Axioma
+1 Ação + 1 Fruto
+Substitua um token de recurso da sua região ou adjacente por um novo.
+Ativa 5 - Memória Eidética
+1 Ação + 1 Luz
+Copie a Habilidade Passiva de outro personagem até seu próximo turno.
+Ativa 6 - Mente Focada
+1 Ação + 1 Semente
+Remova Exausto de si mesmo e ganhe 1 Ação Extra neste turno.
+ANEXO I — COMPÊNDIO OFICIAL DE DECKS DEFINITIVOS
+Este documento contém a especificação matemática e textual exata de todos os baralhos sistêmicos de Nexion para a versão 2026, consolidados após análise de balanço, UX de mesa e playtests internos. Estão inclusos o Deck de Interferência (Ameaça Temporal), o Deck de Harmonia (Recompensa Espacial) e o Deck de Dissonância (Fricção Espacial).
+1. DECK DE INTERFERÊNCIA (Ameaça Global/Temporal)
+O Deck de Interferência atua como a Inteligência Artificial do "Esquecimento" contra o grupo. Ele representa uma força constante contra o tempo da partida. É composto por um pool enxuto e previsível de 20 cartas (5 efeitos distintos com 4 cópias cada), permitindo gerenciamento tático de risco e contagem de cartas pelos jogadores.
+Regra de Compra Padrão: Ao final de seu respectivo turno, o jogador ativo compra e resolve 1 carta deste deck.
+Q
+uanti
+d
+ade de Cartas
+Nome da Carta
+Efeito Mecânico Exato
+4x
+Avanço do Vazio
+A Trilha do Esquecimento avança 1 espaço. Se houver algum personagem posicionado em uma região com Névoa ou com Dissonância revelada, a Trilha avança +1 espaço adicional.
+4x
+Bruma Corrosiva
+O grupo deve escolher um personagem. Adicione 1 token de Névoa na região em que ele está. Se essa região já possuir Névoa, em vez disso, o personagem escolhido recebe o estado Ferido.
+4x
+Erosão Entrópica
+O personagem com a maior quantidade total de recursos no inventário deve descartar 1 Semente ou 1 Luz. Se não possuir nenhum dos dois, a Trilha do Esquecimento avança 1 
+espaço.
+4x
+Sobrecarga Anímica
+Se houver algum personagem com o estado Exausto no mapa, a Trilha do Esquecimento avança 1 espaço. Se nenhum personagem estiver Exausto, o grupo escolhe qualquer personagem para receber este estado.
+4x
+Instabilidade Dimensional
+Todos os personagens que estiverem atualmente posicionados em blocos de Trilha recebem o estado Ferido, a menos que descartem 1 recurso qualquer do seu inventário (cada jogador afetado paga o seu).
+2. DECK DE HARMONIA (Recompensa de Exploração)
+O Deck de Harmonia representa bolsões de estabilidade onde a ordem universal resiste. Ele recompensa os jogadores pelo risco assumido ao explorar Regiões Periféricas Ocultas. Contém 28 cartas (7 efeitos distintos com 4 cópias cada), fornecendo injeções de recursos, manipulação benéfica do tempo e itens armazenáveis inéditos.
+Regra de Compra Padrão: Ativado imediatamente quando um jogador realiza a ação "Revelar Bloco" em uma Região e vira um token com a face de HARMONIA para cima. O jogador ativo compra 1 carta.
+Quantidade de Cartas
+Nome da Carta
+Efeito Mecânico Exato
+4x
+Colheita de Sustento
+Guarde esta carta. No seu turno, você pode gastar 1 Ação e descartá-la junto com 1 Fruto do seu inventário para remover 1 estado negativo (Ferido ou Exausto) de qualquer aliado 
+na sua região E ganhar +1 Ação Extra neste mesmo turno.
+4x
+Anomalia de Pocket (Anomalia de Bolso)
+Guarde esta carta. Você pode colocar até 3 recursos do seu inventário sobre ela. Eles ficam protegidos de roubos por Interferências e não contam para o limite de carga caso você receba o estado Exausto. Você pode devolvê-los à sua mão a qualquer momento no seu turno e descartar esta carta.
+4x
+Brotar da Vida
+O jogador que revelou este bloco recebe imediatamente 1 Semente do suprimento geral.
+4x
+Centelha do Nexo
+O jogador que revelou este bloco recebe imediatamente 1 Luz do suprimento geral.
+4x
+Brisa Purificadora
+O jogador ativo (ou um aliado presente neste mesmo bloco) pode remover imediatamente 1 estado negativo (Ferido ou Exausto) de si mesmo, sem custo de ações.
+4x
+Memória Resgatada
+A Trilha do Esquecimento recua 1 espaço imediatamente.
+4x
+Jardim Silvestre
+Adicione 2 tokens de Fruto diretamente sobre esta região do tabuleiro (coleta automática para quem 
+transitar por ela).
+3. DECK DE DISSONÂNCIA (Obstáculos e Fricção de Terreno)
+O Deck de Dissonância mapeia os perigos geográficos latentes dos Mundos à deriva. Para não gerar uma avalanche punitiva injusta combinada com o Deck de Interferência, as cartas de Dissonância atacam estritamente o ESPAÇO e os RECURSOS locais, nunca avançando diretamente a Trilha do Esquecimento. É composto por 28 cartas (7 efeitos com 4 cópias cada).
+Regra de Compra Padrão: Ativado imediatamente quando um jogador realiza a ação "Revelar Bloco" em uma Região e vira um token com a face de DISSONÂNCIA para cima. O jogador ativo compra e resolve a carta na hora.
+Quantidade de Cartas
+Nome da Carta
+Efeito Mecânico Exato
+4x
+Solo Inóspito
+O jogador ativo deve descartar 1 Semente ou 1 Fruto de seu inventário. Se não puder pagar esta taxa, deve adicionar 1 token de Névoa nesta região.
+4x
+Cristais Cortantes
+O jogador ativo deve fazer uma escolha imediata: receber o estado Ferido OU descartar 1 Luz ou 1 Chave de seu inventário.
+4x
+Gêiser de Névoa
+Adicione imediatamente 1 token de Névoa a esta região. Enquanto a Névoa permanecer aqui, a ação de Plantar recursos está estritamente proibida neste bloco.
+4x
+Gravidade Densa
+O jogador ativo perde imediatamente 1 Ação de seu turno atual. Se já tiver gasto suas ações, ele recebe o estado Exausto.
+4x
+Fenda Cativa
+(Deixe esta carta ao lado do bloco). Esta região torna-se pegajosa e pesada. Para sair deste bloco, qualquer personagem deve gastar 1 Ação adicional OU descartar 1 Semente.
+4x
+Vórtice de Estática
+(Deixe esta carta ao lado do bloco). Zona de supressão mística. Nenhuma Habilidade Ativa pode ser jogada da mão por personagens que estejam posicionados nesta região.
+4x
+Eco Parasita
+O jogador ativo deve escolher 1 recurso qualquer do seu inventário e prendê-lo em cima desta carta. O recurso permanece bloqueado e só pode ser recuperado se um personagem gastar 1 Ação neste bloco para limpá-lo.

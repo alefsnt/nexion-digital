@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Protótipo Fan Carousel</title>
+    <style>
+        body {
+            background-color: #0f172a;
+            color: white;
+            font-family: sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .hand-container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            position: relative;
+            height: 360px;
+            width: 100%;
+            max-w: 900px;
+            perspective: 1000px;
+        }
+
+        .card-fan-item {
+            position: absolute;
+            left: 50%;
+            bottom: 40px;
+            transform-origin: bottom center;
+            transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), z-index 0s;
+            z-index: var(--fan-z, 10);
+            /* This is the magic positioning variable driven by JS */
+            transform: translateX(calc(-50% + var(--fan-x, 0px))) rotate(var(--fan-rotate, 0deg)) translateY(var(--fan-y, 0px));
+        }
+
+        .card-fan-item:hover {
+            z-index: 100 !important;
+        }
+
+        .skill-card {
+            width: 180px;
+            height: 250px;
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.9));
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 12px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.6);
+            transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s ease;
+            transform-origin: bottom center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 24px;
+            color: #94a3b8;
+            cursor: pointer;
+        }
+
+        /* O Hover desliza e endireita a carta suavemente */
+        .card-fan-item:hover .skill-card {
+            transform: translateY(-40px) scale(1.1) rotate(calc(var(--fan-rotate, 0deg) * -0.5)); 
+            /* Multiplicar por -0.5 significa que ela "endireita" metade da sua curvatura, parecendo que deslizou pra fora do baralho */
+            box-shadow: 0 20px 50px rgba(0,0,0,0.9), 0 0 15px rgba(255,255,255,0.1);
+            color: #fff;
+        }
+
+        .nav-container {
+            position: absolute;
+            bottom: -20px; /* Posicionado mais abaixo das cartas */
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 120px; /* Mais espaçados */
+            z-index: 80;
+        }
+
+        .nav-btn {
+            width: 36px; /* Botões menores */
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+            font-weight: bold;
+        }
+        
+        .nav-btn:hover {
+            background: rgba(30, 41, 59, 1);
+            transform: scale(1.1);
+        }
+
+        .nav-btn.disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hand-container" id="hand-ui">
+        <!-- Cards injected via JS -->
+    </div>
+
+    <div class="nav-container">
+        <button class="nav-btn" id="btn-prev">&lt;</button>
+        <button class="nav-btn" id="btn-next">&gt;</button>
+    </div>
+
+    <script>
+        const handUi = document.getElementById('hand-ui');
+        const btnPrev = document.getElementById('btn-prev');
+        const btnNext = document.getElementById('btn-next');
+        
+        const totalCards = 7;
+        let currentFanIndex = Math.floor((totalCards - 1) / 2);
+        const cardElements = [];
+
+        // 1. Criar os elementos DOM UMA VEZ para permitir que o CSS transition anime as mudanças
+        for(let i = 0; i < totalCards; i++) {
+            const cardItem = document.createElement('div');
+            cardItem.className = 'card-fan-item';
+            
+            const skillCard = document.createElement('div');
+            skillCard.className = 'skill-card';
+            skillCard.innerText = `Carta ${i+1}`;
+            
+            cardItem.appendChild(skillCard);
+            handUi.appendChild(cardItem);
+            cardElements.push(cardItem);
+        }
+
+        // 2. Função que apenas atualiza as variáveis CSS, sem destruir o DOM
+        function updateFanPositions() {
+            const angleStep = 8;
+            const yStep = 4;
+            const xStep = 60;
+
+            cardElements.forEach((el, index) => {
+                const diff = index - currentFanIndex;
+                const rotate = diff * angleStep;
+                const yOff = Math.abs(diff) * Math.abs(diff) * yStep;
+                const xOff = diff * xStep;
+                const zIndex = 50 - Math.abs(diff);
+                
+                el.style.setProperty('--fan-rotate', rotate + 'deg');
+                el.style.setProperty('--fan-y', yOff + 'px');
+                el.style.setProperty('--fan-x', xOff + 'px');
+                el.style.setProperty('--fan-z', zIndex);
+            });
+
+            // Atualiza botões
+            if(currentFanIndex <= 0) btnPrev.classList.add('disabled');
+            else btnPrev.classList.remove('disabled');
+
+            if(currentFanIndex >= totalCards - 1) btnNext.classList.add('disabled');
+            else btnNext.classList.remove('disabled');
+        }
+
+        btnPrev.onclick = () => {
+            if(currentFanIndex > 0) {
+                currentFanIndex--;
+                updateFanPositions();
+            }
+        };
+
+        btnNext.onclick = () => {
+            if(currentFanIndex < totalCards - 1) {
+                currentFanIndex++;
+                updateFanPositions();
+            }
+        };
+
+        // Render inicial
+        updateFanPositions();
+    </script>
+</body>
+</html>

@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O Domínio Quadrado — Nexion 9 Reinos</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Inter:wght@300;400;600&display=swap');
+        
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #050510;
+            background-image: radial-gradient(circle at 50% 50%, rgba(30, 20, 60, 0.4) 0%, transparent 70%);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow: auto;
+            padding: 20px;
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            text-shadow: 0 0 20px rgba(255, 200, 100, 0.4);
+        }
+
+        /* Macro grid: 3x3 mundos com MUITO espaçamento para isolar os setups */
+        .macro-grid {
+            display: grid;
+            grid-template-columns: repeat(3, auto);
+            grid-template-rows: repeat(3, auto);
+            gap: 45px; /* Isolamento visual claro entre mundos */
+            padding: 30px;
+            background: rgba(10, 10, 20, 0.4);
+            border-radius: 32px;
+            border: 1px dashed rgba(255, 255, 255, 0.05);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.8);
+        }
+
+        /* Cada mundo 3x3 é o seu próprio "tabuleiro" independente */
+        .world-block {
+            display: grid;
+            grid-template-columns: repeat(3, 72px);
+            grid-template-rows: repeat(3, 72px);
+            gap: 5px;
+            padding: 12px;
+            border-radius: 16px;
+            border: 1px solid var(--world-border, rgba(255,255,255,0.08));
+            background: var(--world-bg, rgba(15, 15, 30, 0.8));
+            position: relative;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .world-block:hover {
+            box-shadow: 0 0 40px var(--world-glow, rgba(255,255,255,0.1));
+            transform: translateY(-2px);
+        }
+
+        /* Título do Mundo estilo plaqueta */
+        .world-label {
+            position: absolute;
+            top: -16px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Cinzel', serif;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            white-space: nowrap;
+            color: var(--world-color, #ccc);
+            text-shadow: 0 0 8px var(--world-glow, rgba(255,255,255,0.4));
+            background: #020205;
+            padding: 4px 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.1);
+            z-index: 20;
+        }
+
+        .cell {
+            position: relative;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            user-select: none;
+            overflow: hidden;
+        }
+
+        .cell:hover {
+            transform: scale(1.08);
+            z-index: 10;
+        }
+
+        /* Tipos de Terreno */
+        .trilha {
+            background: linear-gradient(135deg, var(--t-dark), var(--t-darker));
+            border: 1px dashed rgba(255,255,255,0.2);
+        }
+        .regiao {
+            background: linear-gradient(135deg, var(--r-main), var(--r-dark));
+            border: 1px solid var(--world-color);
+            box-shadow: inset 0 0 12px rgba(0,0,0,0.5);
+        }
+        .nexo {
+            background: linear-gradient(135deg, var(--n-main), var(--n-dark));
+            border: 2px solid var(--world-color);
+            box-shadow: 0 0 15px var(--world-glow), inset 0 0 15px rgba(0,0,0,0.5);
+            animation: pulse-nexo 3s infinite alternate;
+        }
+
+        @keyframes pulse-nexo {
+            0% { filter: brightness(1); }
+            100% { filter: brightness(1.3); }
+        }
+
+        .cell-title {
+            font-family: 'Cinzel', serif;
+            font-size: 9px;
+            font-weight: 700;
+            text-align: center;
+            text-shadow: 0 1px 4px rgba(0,0,0,0.9);
+            z-index: 2;
+            line-height: 1.2;
+            padding: 0 2px;
+            color: var(--world-color, #ddd);
+        }
+        .cell-label {
+            font-size: 7px;
+            color: rgba(255,255,255,0.5);
+            z-index: 2;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Personagem */
+        .character {
+            position: absolute;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #fcd34d 0%, #fbbf24 50%, #d97706 100%);
+            box-shadow: 0 0 15px #fbbf24, inset 0 0 6px white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            pointer-events: none;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            z-index: 30;
+        }
+
+        /* Destaques (Highlights) de Ação */
+        .valid-move::after {
+            content: ''; position: absolute; inset: 0; border-radius: 10px;
+            background: rgba(74, 222, 128, 0.15); border: 2px solid rgba(74, 222, 128, 0.7);
+            pointer-events: none; animation: pulse-move 1.2s infinite alternate; z-index: 5;
+        }
+        .valid-teleport::after {
+            content: ''; position: absolute; inset: 0; border-radius: 10px;
+            background: rgba(168, 85, 247, 0.15); border: 2px dashed rgba(168, 85, 247, 0.8);
+            pointer-events: none; animation: pulse-teleport 1.2s infinite alternate; z-index: 5;
+        }
+        .valid-key::after {
+            content: ''; position: absolute; inset: 0; border-radius: 10px;
+            background: rgba(250, 204, 21, 0.15); border: 2px dotted rgba(250, 204, 21, 0.9);
+            pointer-events: none; animation: pulse-key 1.2s infinite alternate; z-index: 5;
+        }
+
+        @keyframes pulse-move { 0% { opacity: 0.4; } 100% { opacity: 1; } }
+        @keyframes pulse-teleport { 0% { opacity: 0.4; box-shadow: 0 0 10px rgba(168, 85, 247, 0.5); } 100% { opacity: 1; box-shadow: 0 0 20px rgba(168, 85, 247, 0.9); } }
+        @keyframes pulse-key { 0% { opacity: 0.4; box-shadow: 0 0 10px rgba(250, 204, 21, 0.5); } 100% { opacity: 1; box-shadow: 0 0 20px rgba(250, 204, 21, 0.9); } }
+
+        /* Status bar */
+        .status-bar {
+            margin-top: 25px;
+            background: rgba(10, 15, 25, 0.95);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 16px;
+            padding: 16px 24px;
+            width: 100%;
+            max-width: 720px;
+            text-align: center;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.6);
+        }
+        
+        .action-log {
+            font-size: 12px; color: #cbd5e1;
+            margin-top: 8px; padding-top: 8px;
+            border-top: 1px dashed rgba(255,255,255,0.1);
+        }
+
+        .legend {
+            display: flex; justify-content: center; gap: 15px; margin-top: 12px; font-size: 10px; color: #94a3b8;
+        }
+        .legend span { display: flex; align-items: center; gap: 4px; }
+        .dot { width: 8px; height: 8px; border-radius: 50%; }
+        .dot.move { background: #4ade80; }
+        .dot.key { background: #facc15; }
+        .dot.teleport { background: #c084fc; }
+
+    </style>
+</head>
+<body>
+
+    <h1 class="text-3xl font-black mb-1 text-center" style="color: #f5deb3;">O Megamundo — 9 Reinos Isolados</h1>
+    <p style="color: #94a3b8; margin-bottom: 24px; max-width: 600px; text-align: center; font-size: 12px;">
+        Protótipo de regras de movimentação inter-mundos. O personagem só pode andar normalmente dentro de um mesmo mundo. Viagens entre mundos exigem Chaves (Trilhas) ou Habilidades (Nexos).
+    </p>
+
+    <div style="position: relative;" id="board-wrapper">
+        <div class="macro-grid" id="macro-grid">
+            <!-- Gerado via JS -->
+        </div>
+        <div id="character" class="character">👑</div>
+    </div>
+
+    <div class="status-bar">
+        <div style="font-family: 'Cinzel', serif; font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #c084fc;" id="current-world">O Coração de Nexion</div>
+        <div class="action-log" id="log">Você inicia a jornada no Nexo central.</div>
+        
+        <div class="legend">
+            <span><div class="dot move"></div> Passo Normal</span>
+            <span><div class="dot key"></div> Uso de Chave (Trilha)</span>
+            <span><div class="dot teleport"></div> Teleporte (Orien/Nexo)</span>
+        </div>
+    </div>
+
+    <script>
+        const worlds = [
+            { id: 0, name: "A Floresta Sussurrante", color: "#4ade80", glow: "rgba(74,222,128,0.3)", border: "rgba(74,222,128,0.2)", bg: "rgba(5,30,15,0.9)", tDark: "#0a1f0a", tDarker: "#050f05", rMain: "#166534", rDark: "#14532d", nMain: "#15803d", nDark: "#064e3b", regions: ["Clareira", "Viveiro", "Raízes", "Neblina"], nexoName: "Árvore-Mãe" },
+            { id: 1, name: "O Cânion de Fogo", color: "#fb923c", glow: "rgba(251,146,60,0.3)", border: "rgba(251,146,60,0.2)", bg: "rgba(30,12,5,0.9)", tDark: "#1c0a02", tDarker: "#0f0500", rMain: "#9a3412", rDark: "#7c2d12", nMain: "#c2410c", nDark: "#7c2d12", regions: ["Escarpa", "Lava", "Obsidiana", "Cinza"], nexoName: "A Chama" },
+            { id: 2, name: "As Ruínas Douradas", color: "#facc15", glow: "rgba(250,204,21,0.3)", border: "rgba(250,204,21,0.2)", bg: "rgba(25,18,5,0.9)", tDark: "#1a1000", tDarker: "#0d0800", rMain: "#854d0e", rDark: "#713f12", nMain: "#a16207", nDark: "#78350f", regions: ["Templo", "Trono", "Jardim", "Escadaria"], nexoName: "Olho Dourado" },
+            { id: 3, name: "O Arquivo Celeste", color: "#94a3b8", glow: "rgba(148,163,184,0.25)", border: "rgba(148,163,184,0.15)", bg: "rgba(15,18,28,0.9)", tDark: "#0d1117", tDarker: "#070a0f", rMain: "#334155", rDark: "#1e293b", nMain: "#475569", nDark: "#1e293b", regions: ["Mapas", "Ecos", "Registros", "Câmara"], nexoName: "O Códex" },
+            { id: 4, name: "O Coração de Nexion", color: "#c084fc", glow: "rgba(192,132,252,0.35)", border: "rgba(192,132,252,0.25)", bg: "rgba(20,10,35,0.9)", tDark: "#1a0a2e", tDarker: "#0d0518", rMain: "#6b21a8", rDark: "#4c1d95", nMain: "#7e22ce", nDark: "#581c87", regions: ["Portal N", "Portal L", "Portal S", "Portal O"], nexoName: "Encruzilhada" },
+            { id: 5, name: "O Mar do Abismo", color: "#60a5fa", glow: "rgba(96,165,250,0.3)", border: "rgba(96,165,250,0.2)", bg: "rgba(5,10,30,0.9)", tDark: "#030820", tDarker: "#010410", rMain: "#1e3a8a", rDark: "#172554", nMain: "#1d4ed8", nDark: "#1e3a8a", regions: ["Recife", "Fossa", "Cais", "Gruta"], nexoName: "Trono Abissal" },
+            { id: 6, name: "Os Picos Gélidos", color: "#22d3ee", glow: "rgba(34,211,238,0.3)", border: "rgba(34,211,238,0.2)", bg: "rgba(5,20,25,0.9)", tDark: "#031418", tDarker: "#010a0d", rMain: "#155e75", rDark: "#164e63", nMain: "#0891b2", nDark: "#155e75", regions: ["Glaciar", "Ponte de Gelo", "Caverna", "Mirante"], nexoName: "Crivo de Gelo" },
+            { id: 7, name: "O Pântano das Sombras", color: "#c084fc", glow: "rgba(168,85,247,0.3)", border: "rgba(168,85,247,0.2)", bg: "rgba(18,5,25,0.9)", tDark: "#15021f", tDarker: "#0a010f", rMain: "#6b21a8", rDark: "#581c87", nMain: "#9333ea", nDark: "#6b21a8", regions: ["Mangue", "Vagalumes", "Poço", "Exílio"], nexoName: "Mãe das Sombras" },
+            { id: 8, name: "A Cidade Mecânica", color: "#f87171", glow: "rgba(248,113,113,0.3)", border: "rgba(248,113,113,0.2)", bg: "rgba(25,8,8,0.9)", tDark: "#1a0505", tDarker: "#0d0202", rMain: "#991b1b", rDark: "#7f1d1d", nMain: "#b91c1c", nDark: "#7f1d1d", regions: ["Fundição", "Depósito", "Relógio", "Autômatos"], nexoName: "Motor Eterno" }
+        ];
+
+        // Layout interno do bloco 3x3
+        const layout = [
+            ['trilha', -1], ['regiao', 0], ['trilha', -1],
+            ['regiao', 3],  ['nexo',   -1], ['regiao', 1],
+            ['trilha', -1], ['regiao', 2], ['trilha', -1]
+        ];
+
+        let playerPos = { r: 4, c: 4 }; // Começa no Nexo central do Mundo 4
+
+        const macroGridEl = document.getElementById('macro-grid');
+        const charEl = document.getElementById('character');
+        const logEl = document.getElementById('log');
+        const worldEl = document.getElementById('current-world');
+
+        function initGrid() {
+            macroGridEl.innerHTML = '';
+            for (let wr = 0; wr < 3; wr++) {
+                for (let wc = 0; wc < 3; wc++) {
+                    const wIdx = wr * 3 + wc;
+                    const w = worlds[wIdx];
+
+                    const block = document.createElement('div');
+                    block.className = 'world-block';
+                    block.style.setProperty('--world-color', w.color);
+                    block.style.setProperty('--world-glow', w.glow);
+                    block.style.setProperty('--world-border', w.border);
+                    block.style.setProperty('--world-bg', w.bg);
+                    
+                    const label = document.createElement('div');
+                    label.className = 'world-label';
+                    label.style.setProperty('--world-color', w.color);
+                    label.style.setProperty('--world-glow', w.glow);
+                    label.innerText = w.name;
+                    block.appendChild(label);
+
+                    for (let lr = 0; lr < 3; lr++) {
+                        for (let lc = 0; lc < 3; lc++) {
+                            const li = lr * 3 + lc;
+                            const [type, regIdx] = layout[li];
+                            const globalR = wr * 3 + lr;
+                            const globalC = wc * 3 + lc;
+
+                            const cell = document.createElement('div');
+                            cell.className = `cell ${type}`;
+                            cell.id = `cell-${globalR}-${globalC}`;
+
+                            cell.style.setProperty('--world-color', w.color);
+                            cell.style.setProperty('--t-dark', w.tDark);
+                            cell.style.setProperty('--t-darker', w.tDarker);
+                            cell.style.setProperty('--r-main', w.rMain);
+                            cell.style.setProperty('--r-dark', w.rDark);
+                            cell.style.setProperty('--n-main', w.nMain);
+                            cell.style.setProperty('--n-dark', w.nDark);
+
+                            let title = type === 'nexo' ? w.nexoName : (type === 'regiao' ? w.regions[regIdx] : '⬡');
+                            let lbl = type === 'nexo' ? 'Nexo' : (type === 'regiao' ? 'Região' : 'Trilha');
+
+                            cell.innerHTML = `<div class="cell-title">${title}</div><div class="cell-label">${lbl}</div>`;
+                            cell.onclick = () => tryMove(globalR, globalC);
+                            block.appendChild(cell);
+                        }
+                    }
+                    macroGridEl.appendChild(block);
+                }
+            }
+            updateCharacterPosition();
+            updateHighlights();
+        }
+
+        // Funções auxiliares
+        function getWorld(r, c) { return worlds[Math.floor(r / 3) * 3 + Math.floor(c / 3)]; }
+        function getType(r, c) { return layout[(r % 3) * 3 + (c % 3)][0]; }
+        function getName(r, c) { 
+            const w = getWorld(r,c); 
+            const li = (r % 3) * 3 + (c % 3);
+            const [t, idx] = layout[li];
+            return t === 'nexo' ? w.nexoName : (t === 'regiao' ? w.regions[idx] : 'Trilha'); 
+        }
+
+        // LÓGICA CORE DE MOVIMENTO
+        function getMoveType(r, c) {
+            if (r < 0 || r > 8 || c < 0 || c > 8) return 'INVALID';
+            
+            const pWorld = getWorld(playerPos.r, playerPos.c);
+            const tWorld = getWorld(r, c);
+            const pType = getType(playerPos.r, playerPos.c);
+            const tType = getType(r, c);
+
+            // 1. Movimento dentro do MESMO mundo (Andar Ortogonal normal)
+            if (pWorld.id === tWorld.id) {
+                const dr = Math.abs(r - playerPos.r);
+                const dc = Math.abs(c - playerPos.c);
+                if ((dr === 1 && dc === 0) || (dr === 0 && dc === 1)) {
+                    return 'NORMAL';
+                }
+                return 'INVALID';
+            }
+
+            // 2. Viagem para OUTRO mundo
+            // a) Uso de Chave: Trilha -> Trilha
+            if (pType === 'trilha' && tType === 'trilha') {
+                return 'KEY_TRAVEL';
+            }
+
+            // b) Teletransporte (Ex: Habilidade Orien): Qualquer lugar -> Nexo Revelado
+            if (tType === 'nexo') {
+                return 'TELEPORT';
+            }
+
+            // Qualquer outra viagem inter-mundos é proibida sem habilidades
+            return 'INVALID';
+        }
+
+        function tryMove(targetR, targetC) {
+            const moveType = getMoveType(targetR, targetC);
+            const tWorld = getWorld(targetR, targetC);
+            const name = getName(targetR, targetC);
+            const type = getType(targetR, targetC);
+
+            if (moveType === 'INVALID') {
+                // Checa o motivo do erro para dar feedback melhor
+                const pWorld = getWorld(playerPos.r, playerPos.c);
+                if (pWorld.id !== tWorld.id) {
+                    logEl.innerHTML = `<span style="color:#f87171">Movimento Bloqueado: Para viajar de um mundo para outro, use uma CHAVE de uma Trilha para outra, ou use TELEPORTE para um Nexo.</span>`;
+                } else {
+                    logEl.innerHTML = `<span style="color:#f87171">Movimento Inválido: Você só pode andar ortogonalmente (cima, baixo, lados) dentro do seu mundo atual.</span>`;
+                }
+                return;
+            }
+
+            // Executa a movimentação
+            playerPos = { r: targetR, c: targetC };
+            updateCharacterPosition();
+            updateHighlights();
+            worldEl.innerText = tWorld.name;
+            worldEl.style.color = tWorld.color;
+
+            // Log de Ação
+            if (moveType === 'NORMAL') {
+                logEl.innerHTML = `Você andou até <strong style="color:${tWorld.color}">${name}</strong> (${type}).`;
+            } else if (moveType === 'KEY_TRAVEL') {
+                logEl.innerHTML = `✨ <strong>USO DE CHAVE:</strong> Você viajou por uma fenda na Trilha até <strong style="color:${tWorld.color}">${tWorld.name}</strong>.`;
+            } else if (moveType === 'TELEPORT') {
+                logEl.innerHTML = `🌀 <strong>HABILIDADE (Orien):</strong> Você teleportou diretamente para o Nexo revelado de <strong style="color:${tWorld.color}">${tWorld.name}</strong>!`;
+            }
+        }
+
+        function updateCharacterPosition() {
+            const cell = document.getElementById(`cell-${playerPos.r}-${playerPos.c}`);
+            if (!cell) return;
+            const rect = cell.getBoundingClientRect();
+            const wrapperRect = document.getElementById('board-wrapper').getBoundingClientRect();
+            const top = rect.top - wrapperRect.top + (rect.height - 32) / 2;
+            const left = rect.left - wrapperRect.left + (rect.width - 32) / 2;
+            charEl.style.top = `${top}px`;
+            charEl.style.left = `${left}px`;
+        }
+
+        function updateHighlights() {
+            for (let r = 0; r < 9; r++) {
+                for (let c = 0; c < 9; c++) {
+                    const cell = document.getElementById(`cell-${r}-${c}`);
+                    if (!cell) continue;
+                    
+                    // Reseta estilos
+                    cell.classList.remove('valid-move', 'valid-key', 'valid-teleport');
+                    
+                    const moveType = getMoveType(r, c);
+                    if (moveType === 'NORMAL') cell.classList.add('valid-move');
+                    else if (moveType === 'KEY_TRAVEL') cell.classList.add('valid-key');
+                    else if (moveType === 'TELEPORT') cell.classList.add('valid-teleport');
+                }
+            }
+        }
+
+        window.onload = () => {
+            initGrid();
+            const startW = getWorld(playerPos.r, playerPos.c);
+            worldEl.innerText = startW.name;
+            worldEl.style.color = startW.color;
+        };
+
+        window.addEventListener('resize', updateCharacterPosition);
+    </script>
+</body>
+</html>
